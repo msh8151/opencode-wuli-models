@@ -1,0 +1,354 @@
+[
+  {
+    "id": "id-01",
+    "model": "incline",
+    "scenario": "倾角 θ = 37° 的固定斜面上，一物块由静止开始下滑，物块与斜面间的动摩擦因数 μ = 0.5。求物块下滑的加速度以及 2 s 末的速度大小。",
+    "options": ["incline", "connected-bodies", "block-plank", "work-energy"],
+    "cues": ["固定斜面、物块下滑、求加速度", "垂直斜面方向平衡：N = mg cosθ", "沿斜面方向：mg sinθ − μN = ma"],
+    "explanation": "只有一个物体在固定斜面上做匀加速运动，垂直斜面平衡求 N、沿斜面用牛顿第二定律即可。这是最基础的斜面模型，不需要整体隔离，也不是板块或动能定理多过程问题。"
+  },
+  {
+    "id": "id-02",
+    "model": "connected-bodies",
+    "scenario": "光滑水平面上并排放着 A、B 两个物块，用水平力 F 推 A，使 A 推着 B 一起向右加速。求 A、B 的共同加速度和 A 对 B 的推力。",
+    "options": ["connected-bodies", "work-energy", "collision", "spring-model"],
+    "cues": ["两个物体加速度相同、一起运动", "求共同加速度 → 整体法", "求物体间的相互作用力（内力）→ 隔离法"],
+    "explanation": "整体法一步求 a = F/(m_A + m_B)，再隔离 B 求 A 对 B 的推力。关键信号是「一起加速」和「求相互挤压力/绳张力」。"
+  },
+  {
+    "id": "id-03",
+    "model": "conveyor-belt",
+    "scenario": "水平传送带以恒定速度 v 匀速运行，将一小物块轻放在传送带一端。物块与传送带间的动摩擦因数为 μ，传送带足够长。求物块在传送带上留下的划痕长度以及摩擦产生的热量。",
+    "options": ["conveyor-belt", "block-plank", "work-energy", "incline"],
+    "cues": ["传送带匀速运行、物块轻放、求划痕和生热", "共速前滑动摩擦力提供加速度 a = μg", "划痕与热量用相对位移 Δs = s_带 − s_块"],
+    "explanation": "传送带是「会动的参照物」：物块先加速到与带共速，相对带向后滑动留下划痕，Q = μmg·Δs_相对。板块模型是两块物体都受摩擦力且动量常守恒，这里传送带速度被外力维持恒定。"
+  },
+  {
+    "id": "id-04",
+    "model": "block-plank",
+    "scenario": "光滑水平面上静止着一块长木板，一滑块以水平初速度从木板左端滑上木板，滑块与木板间有摩擦。求滑块与木板共速时的速度、木板至少多长以及系统产生的热量。",
+    "options": ["block-plank", "collision", "conveyor-belt", "work-energy"],
+    "cues": ["滑块滑上静止长木板、两者有摩擦", "共速是相对滑动的终点、系统动量守恒", "相对位移 Δs 与板长比较、Q = μmg·Δs"],
+    "explanation": "板块模型：滑块减速、木板加速，共速时相对静止；地面光滑时可用动量守恒求共速、能量守恒求热量和板长。碰撞是瞬时作用，板块是持续摩擦的相对滑动过程。"
+  },
+  {
+    "id": "id-05",
+    "model": "spring-model",
+    "scenario": "光滑水平面上，物块 A、B 之间用一轻弹簧相连，A 的左端用细线拴在墙上，系统静止。某时刻突然剪断细线，求剪断瞬间 A、B 的加速度。",
+    "options": ["spring-model", "connected-bodies", "shm", "work-energy"],
+    "cues": ["轻弹簧、突然剪断细线、求瞬间加速度", "弹簧形变不能突变 → 弹力保持剪断前的值", "细线张力可突变为零"],
+    "explanation": "瞬时性问题的核心是弹簧弹力瞬间不变、绳张力瞬间消失；剪断前由平衡求弹簧力，剪断后分别对 A、B 重新受力列牛顿第二定律。"
+  },
+  {
+    "id": "id-06",
+    "model": "rope-rod-velocity",
+    "scenario": "人站在高岸上通过定滑轮用绳拉小船靠岸，人收绳的速率恒为 v₀，某时刻绳与水平方向成 θ 角。求此时小船的速度大小。",
+    "options": ["rope-rod-velocity", "connected-bodies", "work-energy", "projectile"],
+    "cues": ["绳拉船、收绳速度已知、求船速", "船的实际水平速度是合速度", "沿绳方向分量等于收绳速度：v_船 cosθ = v₀"],
+    "explanation": "关联速度模型：把船的实际速度沿绳和垂直绳分解，沿绳分量等于收绳速度，所以 v_船 = v₀/cosθ。船的加速度、绳的拉力在此题中未涉及，不能直接当连接体牛顿定律题。"
+  },
+  {
+    "id": "id-07",
+    "model": "projectile",
+    "scenario": "小球从高 h 的水平桌面边缘以水平初速度 v₀ 飞出，落在水平地面上，不计空气阻力。求小球在空中运动的时间、落地点到桌边的水平距离以及落地速度。",
+    "options": ["projectile", "efield-deflection", "work-energy", "vertical-circle"],
+    "cues": ["水平初速度抛出、只受重力", "水平匀速 x = v₀t、竖直自由落体 y = ½gt²", "时间由高度决定 t = √(2h/g)"],
+    "explanation": "平抛运动分解为水平匀速和竖直自由落体，时间由下落高度决定，再用勾股定理合成落地速度。电场偏转是类平抛但受力是电场力，本题明确是重力。"
+  },
+  {
+    "id": "id-08",
+    "model": "projectile",
+    "scenario": "从倾角为 θ 的斜面顶端以水平初速度 v₀ 抛出一个小球，小球恰好落回斜面上。求小球在空中飞行的时间。",
+    "options": ["projectile", "incline", "work-energy", "rope-rod-velocity"],
+    "cues": ["从斜面水平抛出、落回斜面", "位移方向沿斜面：tanθ = y/x", "y = ½gt²、x = v₀t → t = 2v₀tanθ/g"],
+    "explanation": "斜面上的平抛仍是平抛模型：水平匀速、竖直自由落体，额外条件是位移方向沿斜面（tanθ = y/x）。斜面在这里只是提供几何约束，不是物块在斜面上受摩擦下滑的斜面模型。"
+  },
+  {
+    "id": "id-09",
+    "model": "horizontal-circle",
+    "scenario": "水平转盘上距转轴 r 处放一物块，物块随转盘一起匀速转动而不滑动，物块与转盘间的最大静摩擦力近似等于 μmg。求转盘允许的最大角速度。",
+    "options": ["horizontal-circle", "vertical-circle", "celestial", "connected-bodies"],
+    "cues": ["水平转盘、随盘转动、恰好不滑动", "静摩擦力提供水平向心力", "临界：μmg = mω²r → ω = √(μg/r)"],
+    "explanation": "水平面内的圆周运动，向心力由静摩擦力提供；达到最大静摩擦力时恰好滑动。竖直圆周运动涉及重力的径向分量与机械能守恒，转盘在水平面内，重力与向心力垂直。"
+  },
+  {
+    "id": "id-10",
+    "model": "vertical-circle",
+    "scenario": "长 L 的轻绳一端固定，另一端系一小球，小球在竖直平面内做圆周运动。要使小球恰好能通过最高点，求小球在最低点的最小速度。",
+    "options": ["vertical-circle", "horizontal-circle", "work-energy", "projectile"],
+    "cues": ["轻绳、竖直平面内圆周运动、恰好通过最高点", "最高点绳张力为零：mg = mv_top²/L → v_top = √(gL)", "最低点到最高点机械能守恒 → v_bottom = √(5gL)"],
+    "explanation": "竖直圆周绳模型的临界条件是最高点绳张力为零；再用机械能守恒联系最低点。虽然用到机械能守恒，但核心临界条件与模型识别是竖直圆周运动。"
+  },
+  {
+    "id": "id-11",
+    "model": "celestial",
+    "scenario": "某卫星绕地球做匀速圆周运动，轨道半径为 r，周期为 T，引力常量为 G。求地球的质量以及卫星的线速度大小。",
+    "options": ["celestial", "horizontal-circle", "composite-fields", "projectile"],
+    "cues": ["卫星绕地球做圆周运动、万有引力提供向心力", "GMm/r² = m(4π²/T²)r 求 M", "v = 2πr/T（或 v = √(GM/r)）"],
+    "explanation": "天体运动模型的核心方程是万有引力提供向心力，轨道半径 r 是到地心的距离；由环绕天体的 r、T 可求中心天体质量，再由 v = 2πr/T 求线速度。"
+  },
+  {
+    "id": "id-12",
+    "model": "celestial",
+    "scenario": "卫星原来在较低圆轨道上运行，在轨道上某点点火加速后进入椭圆轨道，到达远地点时再次点火加速进入更高的圆轨道。比较卫星在低圆轨道与高圆轨道上稳定运行时的线速度、周期和机械能。",
+    "options": ["celestial", "vertical-circle", "work-energy", "horizontal-circle"],
+    "cues": ["卫星变轨：低圆 → 椭圆 → 高圆", "高轨低速长周期：v = √(GM/r)、T = 2π√(r³/GM)", "发动机两次点火做正功，机械能增大"],
+    "explanation": "变轨的本质是点火改变速度进而改变轨道；稳定圆轨道上「高轨低速长周期」，但机械能随轨道升高而增大（发动机做正功）。不能把同一轨道上的速度结论直接用于变轨前后的能量判断。"
+  },
+  {
+    "id": "id-13",
+    "model": "locomotive-start",
+    "scenario": "质量为 m 的汽车在平直公路上行驶，所受阻力恒为 f，发动机额定功率为 P。汽车以额定功率从静止启动，求汽车能达到的最大速度以及速度为 v 时的加速度。",
+    "options": ["locomotive-start", "chase-meet", "work-energy", "connected-bodies"],
+    "cues": ["额定功率启动、阻力恒定、求最大速度", "P = Fv，v 最大时 F = f", "a = (P/v − f)/m，加速度随 v 增大而减小"],
+    "explanation": "机车启动模型：恒定功率下速度增大使牵引力减小、加速度减小，最终匀速 v_m = P/f；求瞬时加速度用 P = Fv 与牛顿第二定律。追及相遇涉及两物体位移关系，与此不同。"
+  },
+  {
+    "id": "id-14",
+    "model": "collision",
+    "scenario": "质量为 m 的子弹以水平速度 v₀ 射入静止在光滑水平面上质量为 M 的木块，并留在木块中。求子弹与木块的共同速度以及系统损失的机械能。",
+    "options": ["collision", "block-plank", "work-energy", "spring-model"],
+    "cues": ["子弹射入木块并留在其中、时间极短", "动量守恒 mv₀ = (M + m)v", "完全非弹性碰撞，动能损失最大并转化为热量"],
+    "explanation": "子弹打木块是典型的完全非弹性碰撞：作用时间极短、内力远大于外力，动量守恒，碰后共速，损失的动能转化为内能。若还要求子弹钻入深度或木块滑行距离，才会进一步涉及板块/功能关系。"
+  },
+  {
+    "id": "id-15",
+    "model": "chase-meet",
+    "scenario": "汽车以速度 v₁ 在平直公路上匀速行驶，司机发现正前方 x₀ 处有一自行车以速度 v₂ 同向匀速前进，立即以加速度 a 匀减速刹车。求两车速度相等所需的时间、两车之间的最小距离，并判断是否相撞。",
+    "options": ["chase-meet", "collision", "locomotive-start", "incline"],
+    "cues": ["后车减速追前方匀速车、求最小距离、判断是否相撞", "速度相等时距离取极小值", "比较速度相等时刻的位移差与初始间距 x₀"],
+    "explanation": "追及相遇的临界时刻是两车速度相等；此时若后车位移还没追上（加上 x₀），之后前车更快距离会增大，所以不会相撞。碰撞模型是已经接触后的瞬时作用，这里是接触前的运动学临界问题。"
+  },
+  {
+    "id": "id-16",
+    "model": "shm",
+    "scenario": "水平光滑面上，质量 m 的物块与劲度系数 k 的轻弹簧相连做简谐运动，振幅为 A。求振动的周期、最大速度和最大加速度。",
+    "options": ["shm", "spring-model", "horizontal-circle", "work-energy"],
+    "cues": ["弹簧振子做简谐运动、求周期、最大速度、最大加速度", "T = 2π√(m/k)", "v_max = ωA（平衡位置）、a_max = ω²A（最大位移处）"],
+    "explanation": "简谐运动模型：先由 m、k 求周期和 ω，再用 v_max = ωA、a_max = ω²A。虽然也有弹簧，但这里不涉及瞬时剪断或分离，而是往复振动的周期与极值。"
+  },
+  {
+    "id": "id-17",
+    "model": "shm",
+    "scenario": "在铁架台上悬挂一个单摆，摆球质量不变，摆长 L = 1 m，摆角很小（小于 5°）。求单摆的周期；若把摆球换成质量更大的同体积小球，周期如何变化？",
+    "options": ["shm", "horizontal-circle", "rope-rod-velocity", "vertical-circle"],
+    "cues": ["单摆、小角度、求周期、改变摆球质量", "T = 2π√(L/g)", "周期与摆球质量、振幅无关"],
+    "explanation": "小角度单摆做简谐运动，周期 T = 2π√(L/g)，只由摆长和重力加速度决定；换质量更大的摆球周期不变。"
+  },
+  {
+    "id": "id-18",
+    "model": "work-energy",
+    "scenario": "物块以初速度 v₀ 沿粗糙固定斜面向上滑行，到达最高点后又沿斜面下滑返回出发点。已知斜面倾角、动摩擦因数，求物块返回出发点时的速度大小和往返过程产生的摩擦热。",
+    "options": ["work-energy", "incline", "collision", "spring-model"],
+    "cues": ["上滑又下滑、求返回速度、求摩擦热、不涉及时间", "全程重力做功为零，摩擦力做负功 −f·2s", "动能定理 ½mv_回² − ½mv₀² = −μmgcosθ·2s"],
+    "explanation": "往返多过程且不涉及时间，优先用动能定理（或能量守恒）：上滑求最大距离用一次动能定理，往返求返回速度再用全程动能定理，摩擦热 Q = f·2s。斜面模型只给几何与力，真正解题主线是功能关系。"
+  },
+  {
+    "id": "id-19",
+    "model": "spring-model",
+    "scenario": "光滑水平面上，物块 A、B 用一轻弹簧相连，开始时弹簧被压缩并用细线锁定，整个系统静止。烧断细线后两物块被弹开，弹簧恢复原长后继续伸长。求弹簧伸长到最长时两物块的速度和弹簧的最大弹性势能。",
+    "options": ["spring-model", "collision", "block-plank", "work-energy"],
+    "cues": ["弹簧连接两物块、弹簧最长时求速度与弹性势能", "弹簧形变最大时两物块速度相同（共速）", "动量守恒求共速，能量守恒求弹性势能（含初态弹性势能）"],
+    "explanation": "弹簧连接体：形变最大（最长或最短）时两物块共速；系统动量守恒求共速，机械能与弹性势能守恒求最大弹性势能。碰撞是瞬时接触，弹簧系统是持续相互作用且能量在动能与弹性势能间转化。"
+  },
+  {
+    "id": "id-20",
+    "model": "collision",
+    "scenario": "光滑水平面上，A 球以速度 v 向右运动，与前方静止的 B 球发生碰撞。下列给出的几组碰后速度中，哪一组可能是真实发生的？需要同时检验动量守恒、动能不增加以及碰后不能相互穿越。",
+    "options": ["collision", "block-plank", "chase-meet", "work-energy"],
+    "cues": ["判断碰撞结果是否可能", "动量守恒 + 总动能不增加 + 碰后后球速度不超过前球", "三个条件缺一不可"],
+    "explanation": "碰撞可能性判断是碰撞模型的典型变式：动量守恒是等式，动能不增加和「不穿越」是不等式，必须全部满足；完全非弹性碰撞损失最大、弹性碰撞不损失。"
+  },
+  {
+    "id": "id-21",
+    "model": "rail-single",
+    "scenario": "足够长的光滑水平平行导轨上放一根导体棒，导轨左端接电阻 R，整个装置处于竖直向下的匀强磁场中。给导体棒一个水平初速度 v₀ 后不再施加外力。求导体棒最终滑行的距离、通过电阻的电荷量以及电阻上产生的热量。",
+    "options": ["rail-single", "rail-double", "loop-magnetic", "work-energy"],
+    "cues": ["单根导体棒在导轨上切割磁感线、无外力、求距离、电荷量、热量", "安培力是变力，用动量定理 −BLq = mΔv 与 q = BLx/R", "能量守恒 Q = ½mv₀²"],
+    "explanation": "单杆导轨模型：安培力随速度减小，不能用匀变速公式；用动量定理结合电荷量求位移，用能量守恒求热量。只有一根棒，不涉及双杆动量守恒；也不是线框进出磁场。"
+  },
+  {
+    "id": "id-22",
+    "model": "rail-single",
+    "scenario": "光滑水平平行导轨上放一根导体棒，左端接电阻 R，处于竖直匀强磁场中。现用一水平恒力 F 拉导体棒由静止开始运动。求导体棒最终的最大速度以及速度为 v 时的加速度。",
+    "options": ["rail-single", "locomotive-start", "composite-fields", "rail-double"],
+    "cues": ["恒力拉单杆、最终匀速、求最大速度与瞬时加速度", "v 增大 → 安培力 B²L²v/R 增大 → a 减小", "最大速度时 F = B²L²v_m/R → v_m = FR/(B²L²)"],
+    "explanation": "恒力拉单杆与机车恒定牵引力启动的动力学相似（a 减小的加速直到匀速），但这里的阻力是随速度增大的安培力 B²L²v/R，最大速度 v_m = FR/(B²L²)。"
+  },
+  {
+    "id": "id-23",
+    "model": "rail-double",
+    "scenario": "足够长的光滑水平平行导轨间距为 L，处于竖直匀强磁场中，导轨上垂直放置两根质量分别为 m₁、m₂ 的导体棒，回路总电阻为 R。给棒 1 一个初速度 v₀，棒 2 最初静止。求两棒最终的速度、系统产生的焦耳热以及通过棒 2 的电荷量。",
+    "options": ["rail-double", "rail-single", "collision", "loop-magnetic"],
+    "cues": ["两根导体棒、等宽光滑导轨、一棒有初速度", "两棒安培力等大反向，系统动量守恒，稳定时共速", "Q = 初动能 − 共速动能；对单棒用动量定理 BLq = m₂v_共"],
+    "explanation": "等宽双杆模型：系统动量守恒求共速（稳定时相对速度为零、电流为零），能量守恒求总焦耳热，对单棒用动量定理求电荷量。它与完全非弹性碰撞数学同构，但有电磁感应过程，且可继续求相对位移。"
+  },
+  {
+    "id": "id-24",
+    "model": "rail-double",
+    "scenario": "水平平行导轨由两段不同宽度的导轨连接而成，宽轨部分间距为 L₁、窄轨部分间距为 L₂，两部分都处于同一匀强磁场中。宽轨上放一根导体棒 A（质量 m₁，初速度 v₀），窄轨上放一根导体棒 B（质量 m₂，静止），回路总电阻为 R。求两棒最终的稳定速度。",
+    "options": ["rail-double", "rail-single", "composite-fields", "collision"],
+    "cues": ["双杆但导轨宽度不同 L₁ ≠ L₂", "两棒安培力 F = BIL 不相等，系统动量不守恒", "稳定条件为电动势抵消 BL₁v_A = BL₂v_B，用两棒动量定理联立"],
+    "explanation": "不等宽双杆的安培力之比为 L₁:L₂，不能列动量守恒；应分别对两棒列动量定理（冲量 BLq 不同），稳定时回路总电动势为零即 BL₁v_A = BL₂v_B，联立求出两棒速度与电荷量。"
+  },
+  {
+    "id": "id-25",
+    "model": "loop-magnetic",
+    "scenario": "光滑水平面上有一宽度大于线框边长的有界匀强磁场区域，磁场方向竖直向下。一个正方形线框以水平初速度垂直磁场边界进入磁场，之后穿出磁场。求线框完全进入磁场时的速度、穿出磁场时的速度以及全程产生的焦耳热。",
+    "options": ["loop-magnetic", "rail-single", "transformer", "projectile"],
+    "cues": ["正方形线框进入、穿出有界磁场", "进入和离开时产生感应电流，完全在磁场中无电流", "每段动量损失 BLq = B²L³/R，热量用动能减少量"],
+    "explanation": "线框穿过磁场模型：进入和离开各有一段变减速过程，电荷量 q = BL²/R、动量损失 B²L³/R；完全在磁场中磁通量不变、匀速。最后用能量守恒求总焦耳热，并检验是否满足穿出条件。"
+  },
+  {
+    "id": "id-26",
+    "model": "transformer",
+    "scenario": "理想变压器原线圈接有效值恒定的交流电源，副线圈接一滑动变阻器。当滑动变阻器的阻值增大时，判断副线圈两端电压、副线圈电流、原线圈电流和输入功率如何变化。",
+    "options": ["transformer", "capacitor-dynamic", "composite-fields", "rail-single"],
+    "cues": ["理想变压器、原线圈电压恒定、负载电阻变化", "U₂ 由 U₁ 和匝数比决定，不随负载变化", "R 增大 → I₂ = U₂/R 减小 → P₂ 减小 → P₁、I₁ 减小"],
+    "explanation": "变压器动态分析：电压看匝数（U₂ 不变），功率看负载（R 增大则 P₂ 减小），原线圈电流随功率减小。因果关系是 U₂ 不变 → I₂ 变 → P 变 → I₁ 变。"
+  },
+  {
+    "id": "id-27",
+    "model": "transformer",
+    "scenario": "某水电站发电机输出功率为 P、输出电压为 U₁，经升压变压器升压后用总电阻为 R_线 的输电线向远处送电，到用户端再用降压变压器降压。求输电线上的电流、损耗功率以及用户得到的功率。",
+    "options": ["transformer", "rail-single", "capacitor-dynamic", "composite-fields"],
+    "cues": ["远距离输电、升压变压器、输电线电阻、降压变压器", "I_线 = P/U_送，P_损 = I_线²R_线，ΔU = I_线R_线", "P_用 = P − P_损，降压变压器输入电压 = U_送 − ΔU"],
+    "explanation": "远距离输电把变压器与输电线串联起来算：先求输送电压和线电流，再用焦耳定律求线损与电压损失，最后得到用户功率和降压比；不能用 P_损 = U_送²/R_线。"
+  },
+  {
+    "id": "id-28",
+    "model": "efield-deflection",
+    "scenario": "电子由静止经电压 U₁ 加速后，沿两平行极板的中线垂直电场线射入偏转电场，偏转极板长为 L、间距为 d、电压为 U₂。不计电子重力。求电子射出偏转电场时的侧移距离和速度偏转角。",
+    "options": ["efield-deflection", "bfield-circle", "projectile", "capacitor-dynamic"],
+    "cues": ["电子先加速后进入平行板偏转电场、垂直射入", "加速：qU₁ = ½mv₀²；偏转：类平抛 a = qU₂/(md)", "y = U₂L²/(4dU₁)，tanθ = U₂L/(2dU₁)，与 q、m 无关"],
+    "explanation": "电场偏转模型：加速段用动能定理，偏转段是类平抛；先加速后偏转时 q、m 恰好消去。它不是平抛（加速度由电场力提供且常与 U₁ 联立），也不是磁场圆周运动（轨迹是抛物线不是圆弧）。"
+  },
+  {
+    "id": "id-29",
+    "model": "bfield-circle",
+    "scenario": "一束质子以速度 v 垂直射入匀强磁场，磁场只分布在直线边界的右侧，方向垂直纸面向里。质子从边界上某点射入后从边界射出。求质子在磁场中运动的轨道半径、周期以及从射入到射出的时间。",
+    "options": ["bfield-circle", "efield-deflection", "composite-fields", "horizontal-circle"],
+    "cues": ["带电粒子垂直射入直线边界匀强磁场", "洛伦兹力提供向心力：r = mv/(qB)，T = 2πm/(qB)", "直线边界垂直射入 → 转过半圆返回，t = T/2"],
+    "explanation": "磁场圆周运动：先定圆心（洛伦兹力方向）、求半径与周期，再由几何关系确定圆心角（直线边界垂直射入为半圆，圆心角 π），最后用 t = (φ/2π)T。没有电场，所以不是组合场。"
+  },
+  {
+    "id": "id-30",
+    "model": "bfield-circle",
+    "scenario": "匀强磁场分布在两条平行直线边界之间，磁感应强度为 B、方向垂直纸面向外。一带电粒子从一侧边界以某一速度垂直边界射入磁场，要使粒子恰好不从另一侧边界射出，求粒子速度的最大值或磁感应强度的最小值。",
+    "options": ["bfield-circle", "efield-deflection", "composite-fields", "rail-single"],
+    "cues": ["平行边界磁场、恰好不穿出、求临界速度或最小 B", "临界轨迹与另一侧边界相切", "由几何关系求临界半径 r，再联立 r = mv/(qB)"],
+    "explanation": "有界磁场临界问题：轨迹与边界相切是恰好不穿出的几何条件，由边界宽度与半径的关系求出临界 r，再用 r = mv/(qB) 得到速度或磁感应强度的临界值。"
+  },
+  {
+    "id": "id-31",
+    "model": "composite-fields",
+    "scenario": "速度选择器由正交的匀强电场和匀强磁场组成，一带正电粒子沿既垂直于电场又垂直于磁场的方向射入，恰好沿直线通过。求粒子速度应满足的条件；若换用负电荷或质量不同的粒子，情况如何？",
+    "options": ["composite-fields", "efield-deflection", "bfield-circle", "capacitor-dynamic"],
+    "cues": ["正交匀强电场与匀强磁场同时存在、粒子沿直线通过", "电场力与洛伦兹力平衡：qE = qvB", "v = E/B，与电荷量、质量、电性均无关"],
+    "explanation": "叠加场中的速度选择器：做匀速直线运动意味着合力为零，电场力与洛伦兹力等大反向，所以 v = E/B；电性改变时两力同时反向，条件不变。"
+  },
+  {
+    "id": "id-32",
+    "model": "composite-fields",
+    "scenario": "回旋加速器的 D 形盒半径为 R，盒内匀强磁场的磁感应强度为 B，两盒间加交变电压 U。用它加速电荷量为 q、质量为 m 的粒子。求交变电压的周期、粒子获得的最大动能以及加速的总次数。",
+    "options": ["composite-fields", "efield-deflection", "bfield-circle", "rail-single"],
+    "cues": ["回旋加速器：D 形盒、交变电压、最大半径 R", "交变电压周期 = 粒子圆周运动周期 T = 2πm/(qB)", "E_kmax = q²B²R²/(2m)，加速次数 n = E_kmax/(qU)"],
+    "explanation": "回旋加速器是组合场（电场加速、磁场偏转）的典型应用：磁场周期与速度无关，交变电压周期与之同步；最大动能只由 R、B、q、m 决定，与加速电压无关。"
+  },
+  {
+    "id": "id-33",
+    "model": "capacitor-dynamic",
+    "scenario": "水平放置的平行板电容器与电源相连（开关闭合），板间有一带电油滴恰好静止。现保持开关闭合，将下极板竖直向下平移一小段距离。判断板间电场强度如何变化，以及油滴将如何运动。",
+    "options": ["capacitor-dynamic", "efield-deflection", "composite-fields", "transformer"],
+    "cues": ["平行板电容器与电源相连、改变板间距、板间带电油滴", "开关闭合 → 电压 U 不变；d 增大 → C 减小、E = U/d 减小", "原来 qE = mg，E 减小后电场力小于重力，油滴向下加速"],
+    "explanation": "电容器动态分析：先看约束（接电源 U 不变），再用 C = εS/(4πkd) 与 E = U/d 或 E = 4πkQ/(εS) 判断场强，最后回到带电液滴的受力与运动。"
+  },
+  {
+    "id": "id-34",
+    "model": "capacitor-dynamic",
+    "scenario": "平行板电容器充电后与电源断开，极板上电荷量保持不变。若将两极板间的距离增大一些，判断电容、极板间电压和板间电场强度如何变化；若板间原来有一带电液滴静止，液滴是否仍静止？",
+    "options": ["capacitor-dynamic", "efield-deflection", "transformer", "bfield-circle"],
+    "cues": ["电容器充电后断开电源、只改变板间距", "Q 不变；d 增大 → C 减小 → U = Q/C 增大", "E = 4πkQ/(εS) 与 d 无关，场强不变，液滴仍静止"],
+    "explanation": "断开电源时 Q 不变，这是与接电源（U 不变）最关键的差别；由决定式与 E = U/d 联立得 E = 4πkQ/(εS)，只取决于电荷面密度与介质，改变 d 不改变场强。"
+  },
+  {
+    "id": "id-35",
+    "model": "gas-liquid-piston",
+    "scenario": "竖直开口汽缸内有一质量为 m、横截面积为 S 的活塞，封闭一段理想气体，活塞可自由移动且无摩擦。现对气体缓慢加热，使活塞缓慢上升一段距离。求气体的压强、末态温度以及气体内能的变化（已知吸热 Q）。",
+    "options": ["gas-liquid-piston", "work-energy", "energy-levels", "photoelectric"],
+    "cues": ["气缸活塞封闭气体、缓慢加热、活塞自由移动", "活塞受力平衡求 p = p₀ + mg/S；等压过程 V/T = 常量", "热力学第一定律 ΔU = Q + W，W = −pΔV"],
+    "explanation": "气体实验定律与活塞模型：先对活塞受力分析求压强，再判断为等压过程用盖-吕萨克定律；内能变化用热力学第一定律，气体膨胀对外做功。"
+  },
+  {
+    "id": "id-36",
+    "model": "gas-liquid-piston",
+    "scenario": "一端封闭、粗细均匀的玻璃管竖直放置，管内用一段长为 h 的水银柱封闭一段空气柱，开口端向上与大气相通。求封闭气体的压强；若将玻璃管缓慢倒转至开口向下（水银未溢出），求管内封闭气体的压强和空气柱长度如何变化。",
+    "options": ["gas-liquid-piston", "capacitor-dynamic", "work-energy", "refraction-tir"],
+    "cues": ["玻璃管、水银柱封闭气体、求压强", "开口向上：p = p₀ + h（cmHg）；倒转后：p = p₀ − h", "倒转过程温度不变（等温）：p₁V₁ = p₂V₂"],
+    "explanation": "液柱模型：先由液柱平衡求压强（开口向上加 h、开口向下减 h），再判断等温过程用玻意耳定律求体积（气柱长度）。注意水银柱长度 h 用 cmHg 时直接与大气压相加减。"
+  },
+  {
+    "id": "id-37",
+    "model": "refraction-tir",
+    "scenario": "一束光从空气以入射角 θ 射入折射率为 n 的玻璃砖，之后到达玻璃砖下表面。已知玻璃砖上下表面平行。求光在玻璃中的折射角、光在玻璃中的传播速度，并判断光在下表面能否射出（是否发生全反射）。",
+    "options": ["refraction-tir", "interference-diffraction", "photoelectric", "energy-levels"],
+    "cues": ["光从空气射入玻璃、再到玻璃与空气界面", "折射定律 sinθ = n sin r；v = c/n；临界角 sinC = 1/n", "下表面入射角 ≥ C 时全反射，否则折射射出"],
+    "explanation": "几何光学折射与全反射：先在上表面用折射定律求折射角，由平行表面几何关系得下表面入射角，再与临界角 C = arcsin(1/n) 比较判断能否射出。"
+  },
+  {
+    "id": "id-38",
+    "model": "interference-diffraction",
+    "scenario": "在双缝干涉实验中，双缝间距为 d，双缝到光屏的距离为 L，用波长为 λ 的单色光照射双缝。测得屏上相邻亮纹的间距为 Δx。现换用波长更长的红光，或增大双缝间距 d，条纹间距如何变化？",
+    "options": ["interference-diffraction", "refraction-tir", "photoelectric", "energy-levels"],
+    "cues": ["双缝干涉、等间距条纹、换色光或改变 d", "Δx = Lλ/d", "λ 增大 → Δx 增大；d 增大 → Δx 减小"],
+    "explanation": "双缝干涉条纹间距由 Δx = Lλ/d 决定：波长越长、缝到屏越远、双缝越近，条纹越宽；与光强无关。单缝衍射条纹不等间距，折射研究的是光线偏折，不涉及条纹间距。"
+  },
+  {
+    "id": "id-39",
+    "model": "interference-diffraction",
+    "scenario": "用单色光垂直照射一块很薄的透明薄膜（如肥皂膜或空气劈尖），在薄膜表面看到明暗相间的条纹。若要使增透膜达到最佳增透效果，膜的最小厚度应为多少？检查工件表面平整度时，条纹弯曲说明了什么？",
+    "options": ["interference-diffraction", "refraction-tir", "photoelectric", "nuclear"],
+    "cues": ["薄膜、明暗条纹、增透膜、劈尖检查平整度", "薄膜上下表面反射光叠加，路程差约 2d（注意半波损失）", "增透膜最小厚度 d = λ/(4n)（膜中波长）"],
+    "explanation": "薄膜干涉：同一束光在膜上、下表面反射的两束光叠加形成条纹；增透膜要求两反射光反相抵消，膜厚为膜中波长的四分之一；劈尖条纹弯曲反映对应位置膜厚异常，可检查平整度。"
+  },
+  {
+    "id": "id-40",
+    "model": "energy-levels",
+    "scenario": "氢原子能级满足 E_n = −13.6/n² eV。一群处于 n = 4 激发态的氢原子向低能级跃迁。求最多能发出几种不同频率的光，以及从 n = 4 跃迁到 n = 2 所发光子的能量和波长。",
+    "options": ["energy-levels", "photoelectric", "nuclear", "interference-diffraction"],
+    "cues": ["氢原子能级图、一群氢原子从 n = 4 跃迁", "谱线条数 N = n(n−1)/2 = 6", "hν = E₄ − E₂，λ = hc/ΔE"],
+    "explanation": "能级跃迁：一群氢原子各种向下跃迁都可能发生，谱线条数为 C(n,2)；光子能量等于两能级差，再用 λ = hc/ΔE 求波长。光电效应是光子照射金属表面逸出电子，不是原子内部能级跃迁。"
+  },
+  {
+    "id": "id-41",
+    "model": "photoelectric",
+    "scenario": "用某频率的单色光照射一金属板，恰好能发生光电效应。若保持光的频率不变，只增大光的强度，光电子的最大初动能和饱和光电流如何变化？若保持光强不变而增大频率，结果又如何？",
+    "options": ["photoelectric", "energy-levels", "nuclear", "interference-diffraction"],
+    "cues": ["光电效应、改变光强或频率、问最大初动能与饱和光电流", "E_kmax = hν − W₀ 只由频率和逸出功决定", "光强决定单位时间光子数 → 饱和光电流；光强不变频率增大时光子数减少"],
+    "explanation": "光电效应中频率决定能否发生以及最大初动能，光强决定光电子数目（饱和光电流）。保持光强不变增大频率时，每个光子能量增大、光子数减少，饱和光电流减小而 E_kmax 增大。"
+  },
+  {
+    "id": "id-42",
+    "model": "photoelectric",
+    "scenario": "某同学研究光电效应，测出不同频率 ν 的光照射同一金属时的遏止电压 U_c，作出 U_c–ν 图像，图线是一条倾斜直线，横截距为 ν_c，纵截距为 −U₀。求该金属的逸出功和普朗克常量（用 e、ν_c、U₀ 及图线斜率表示）。",
+    "options": ["photoelectric", "energy-levels", "nuclear", "interference-diffraction"],
+    "cues": ["光电效应、U_c–ν 图像、求 h 和逸出功", "eU_c = hν − W₀ → U_c = (h/e)ν − W₀/e", "斜率 k = h/e → h = ke；横截距 = ν_c → W₀ = hν_c"],
+    "explanation": "U_c–ν 图像斜率是 h/e、横截距是截止频率、纵截距绝对值是 W₀/e；由斜率求 h = e·k，由横截距（或纵截距）求 W₀ = hν_c = eU₀。"
+  },
+  {
+    "id": "id-43",
+    "model": "nuclear",
+    "scenario": "²³⁸₉₂U 经过一系列 α 衰变和 β 衰变后变成 ²⁰⁶₈₂Pb。求这一过程中 α 衰变和 β 衰变的次数。另：某古木样品中 ¹⁴C 含量是活树木中的 1/8，已知 ¹⁴C 半衰期为 5730 年，估算古木年代。",
+    "options": ["nuclear", "energy-levels", "photoelectric", "gas-liquid-piston"],
+    "cues": ["α、β 衰变次数、半衰期推算年代", "质量数守恒、电荷数守恒配平核反应", "N = N₀(1/2)^(t/T)，剩余 1/8 即 3 个半衰期"],
+    "explanation": "核衰变：先由质量数减少求 α 次数（ΔA/4），再由电荷数守恒求 β 次数；半衰期用 (1/2)^(t/T) 计算，剩余 1/8 对应 3 个半衰期。"
+  },
+  {
+    "id": "id-44",
+    "model": "nuclear",
+    "scenario": "两个质子和两个中子结合成一个 ⁴₂He 核，反应前的总质量与 ⁴₂He 核的质量之差为 Δm = 0.0304 u。求该反应释放的能量以及 ⁴₂He 核的比结合能。已知 1 u 对应 931.5 MeV。",
+    "options": ["nuclear", "energy-levels", "photoelectric", "work-energy"],
+    "cues": ["核子结合成原子核、质量亏损 Δm、求释放能量与比结合能", "ΔE = Δmc²，用 u 时乘 931.5 MeV", "比结合能 = 结合能/核子数 A"],
+    "explanation": "质能方程：释放能量 ΔE = Δm×931.5 MeV ≈ 28.3 MeV；⁴₂He 核子数 A = 4，比结合能 = ΔE/A ≈ 7.1 MeV。能量来自质量亏损，不是普通化学反应或机械能转化。"
+  }
+]

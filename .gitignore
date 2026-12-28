@@ -1,0 +1,12 @@
+# 依赖
+node_modules/
+
+# 学习进度与本地会话数据
+.opencode/
+.dsh/
+
+# 本地杂项
+*.log
+.DS_Store
+Thumbs.db
+coverage/

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>物理模型教练 · 高中物理模型学习</title>
+  <meta name="description" content="高中物理模型卡片库、模型识别训练、交互式动画与 AI 教练对接。离线可用。" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#models" aria-label="物理模型教练 首页">
+        <span class="brand-mark">物</span>
+        <span>
+          <span class="brand-title">物理模型教练</span><br />
+          <span class="brand-sub">WULI · High School Physics Models</span>
+        </span>
+      </a>
+      <nav class="tabs" aria-label="主导航">
+        <a class="tab" data-tab="models" href="#models">📚 模型卡片</a>
+        <a class="tab" data-tab="identify" href="#identify">🎯 识别训练</a>
+        <a class="tab" data-tab="sims" href="#sims">🎬 互动演示</a>
+        <a class="tab" data-tab="progress" href="#progress">📈 学习进度</a>
+        <a class="tab" data-tab="ai" href="#ai">🤖 AI 教练</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============ 模型卡片 ============ -->
+    <section id="view-models" class="view" aria-label="模型卡片库">
+      <div class="page-head">
+        <div>
+          <h1>模型卡片库</h1>
+          <div class="sub" id="models-sub">按「模型」学物理：识别特征 → 物理本质 → 核心方程 → 标准步骤 → 变式与易错点。</div>
+        </div>
+        <div class="btn-row">
+          <span class="badge blue" id="stat-models">29 个模型</span>
+          <span class="badge amber" id="stat-questions">44 道识别题</span>
+          <span class="badge teal" id="stat-sims">10 个互动演示</span>
+        </div>
+      </div>
+      <div class="models-layout">
+        <aside class="panel sidebar" aria-label="模型列表">
+          <div class="sidebar-head">
+            <div class="search-box">
+              <input id="model-search" type="search" placeholder="搜索模型、题眼、标签…（如 斜面、洛伦兹力）" autocomplete="off" aria-label="搜索模型" />
+            </div>
+            <div class="chips" id="category-chips" role="tablist" aria-label="按分类筛选"></div>
+          </div>
+          <div class="model-list" id="model-list"></div>
+          <div class="list-count" id="model-count"></div>
+        </aside>
+        <article class="panel card-detail" id="model-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ============ 识别训练 ============ -->
+    <section id="view-identify" class="view" aria-label="模型识别训练">
+      <div class="page-head">
+        <div>
+          <h1>模型识别训练</h1>
+          <div class="sub">看到题目，先别算——判断它属于哪个模型。题眼讲评帮你把「认题」练成条件反射。</div>
+        </div>
+        <div class="btn-row">
+          <span class="badge green" id="id-badge-acc">正确率 —</span>
+          <span class="badge" id="id-badge-streak">连击 0</span>
+        </div>
+      </div>
+      <div class="quiz-wrap" id="quiz-root"></div>
+    </section>
+
+    <!-- ============ 互动演示 ============ -->
+    <section id="view-sims" class="view" aria-label="交互式演示">
+      <div class="page-head">
+        <div>
+          <h1>互动演示</h1>
+          <div class="sub">拖动参数，观察物理量如何一起变化。先猜一猜，再拖滑块验证。</div>
+        </div>
+        <div class="btn-row"><span class="badge teal">10 个 Canvas 动画 · 离线可用</span></div>
+      </div>
+      <div class="sims-layout">
+        <aside class="panel sim-list" id="sim-list" aria-label="演示列表"></aside>
+        <section class="panel sim-main" id="sim-main">
+          <div class="sim-head">
+            <div>
+              <h2 id="sim-title">—</h2>
+              <p id="sim-desc">—</p>
+            </div>
+            <button class="btn sm" id="sim-link" type="button">📖 打开对应模型卡片</button>
+          </div>
+          <div class="sim-stage" id="sim-stage">
+            <canvas id="sim-canvas" width="900" height="440" aria-label="物理演示画布"></canvas>
+            <span class="paused-tag">已暂停</span>
+          </div>
+          <div class="sim-toolbar">
+            <button class="btn primary" id="sim-play" type="button">⏸ 暂停</button>
+            <button class="btn" id="sim-reset" type="button">↺ 重置</button>
+            <span class="spacer"></span>
+            <label class="small muted" for="sim-speed">速度</label>
+            <select class="select" id="sim-speed" aria-label="播放速度">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+          </div>
+          <div class="sim-controls" id="sim-controls"></div>
+          <div class="sim-readouts" id="sim-readouts" aria-live="off"></div>
+          <div class="sim-task" id="sim-task"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ 学习进度 ============ -->
+    <section id="view-progress" class="view" aria-label="学习进度">
+      <div class="page-head">
+        <div>
+          <h1>学习进度</h1>
+          <div class="sub">网页端进度保存在浏览器本地（localStorage）；AI 教练的进度保存在项目 <code class="inline">.opencode/wuli-progress.json</code>，两者互不影响。</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn sm" id="progress-export" type="button">⬇ 导出网页进度</button>
+          <button class="btn sm" id="progress-reset" type="button">🗑 清空网页进度</button>
+        </div>
+      </div>
+      <div id="progress-root"></div>
+    </section>
+
+    <!-- ============ AI 教练 ============ -->
+    <section id="view-ai" class="view" aria-label="AI 教练">
+      <div class="page-head">
+        <div>
+          <h1>AI 教练 · 在 OpenCode 里用</h1>
+          <div class="sub">网页负责离线看卡片、练识别、玩演示；讲题、推导、一对一出题由 OpenCode 里的「物理模型教练」agent 完成。</div>
+        </div>
+        <div class="btn-row"><span class="badge blue">已注册 agent：wuli</span></div>
+      </div>
+      <div class="ai-grid">
+        <div class="panel panel-pad">
+          <div class="section-title" style="margin-top:0"><span class="ico">🚀</span>三步开始</div>
+          <div class="step-cards">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <div>
+                <h4>安装 OpenCode 插件（只需一次）</h4>
+                <p>在终端执行 <code class="inline">opencode plugin add github:msh8151/opencode-wuli-models</code>；也可以把 <code class="inline">github:msh8151/opencode-wuli-models</code> 写进 <code class="inline">opencode.json</code> 的 <code class="inline">plugins</code> 数组。装好后会加载 <code class="inline">wuli</code> agent、<code class="inline">/wuli</code> 系列命令和 <code class="inline">wuli_*</code> 工具。</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <div>
+                <h4>新建会话，输入斜杠命令</h4>
+                <p>例如 <code class="inline">/wuli 斜面模型</code>，或先输入 <code class="inline">/wuli</code> 让它列出模型让你选。做识别训练用 <code class="inline">/wuli-id</code> 或 <code class="inline">/wuli-id 电磁学</code>。</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <div>
+                <h4>跟着教练：探测 → 计划 → 讲解 → 检测 → 记录</h4>
+                <p>教练会先用 <code class="inline">quiz</code> 摸清你的水平，再调用 <code class="inline">wuli_card</code> 取权威模型卡逐步讲解，讲完用 quiz 检查，并用 <code class="inline">wuli_progress</code> 自动记录掌握等级（L1 / L2 / L3）。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-top:22px"><span class="ico">⌨️</span>命令与工具速查</div>
+          <table class="cmd-table">
+            <thead><tr><th>用法</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code class="inline">/wuli</code> / <code class="inline">/wuli 传送带</code></td><td>进入物理模型教练，学习全部模型或指定模型</td></tr>
+              <tr><td><code class="inline">/wuli-id</code> / <code class="inline">/wuli-id 力学</code></td><td>模型识别训练：一次一题，答完讲评题眼并记录</td></tr>
+              <tr><td><code class="inline">/wuli-progress</code></td><td>查看 AI 教练记录的学习进度与下一步建议</td></tr>
+              <tr><td><code class="inline">wuli_catalog</code></td><td>按分类 / 标签 / 关键词检索模型库</td></tr>
+              <tr><td><code class="inline">wuli_card</code></td><td>读取一个模型的完整卡片（id、名称、别名都可）</td></tr>
+              <tr><td><code class="inline">wuli_identify</code></td><td>取一道模型识别题（含答案与题眼，由教练用 quiz 出题）</td></tr>
+              <tr><td><code class="inline">wuli_progress</code></td><td>查询进度、标记掌握等级、记录识别训练结果</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top:12px">提示：如果斜杠菜单里暂时没看到 <code class="inline">/wuli</code>，可以直接在对话里说「用 wuli 教练教我传送带模型」，或重新打开一次项目让插件热加载。</p>
+        </div>
+
+        <div style="display:grid; gap:16px">
+          <div class="panel panel-pad">
+            <div class="section-title" style="margin-top:0"><span class="ico">💬</span>复制一句提示词发给教练</div>
+            <div class="prompt-builder">
+              <label class="small muted" for="prompt-mode">我想…</label>
+              <select id="prompt-mode" class="select">
+                <option value="teach">学一个模型（先探测水平再讲）</option>
+                <option value="identify">做 5 道模型识别训练</option>
+                <option value="progress">查看我的学习进度并给建议</option>
+                <option value="example">用典型例题考考我（先不给答案）</option>
+              </select>
+              <label class="small muted" for="prompt-model">选择模型 / 范围</label>
+              <select id="prompt-model" class="select"></select>
+              <div class="prompt-preview" id="prompt-preview"></div>
+              <button class="btn primary" id="prompt-copy" type="button">📋 复制提示词</button>
+              <p class="tiny muted">复制后粘贴到 OpenCode 对话里即可（不输入斜杠命令也能唤起教练）。</p>
+            </div>
+          </div>
+          <div class="panel panel-pad">
+            <div class="section-title" style="margin-top:0"><span class="ico">🧩</span>插件结构（给想改内容的你）</div>
+            <ul class="bullet-list small">
+              <li><code class="inline">physics-models/data/models/*.json</code>：每个模型一张卡片，改完运行 <code class="inline">bun scripts/sync-web.mjs</code> 同步到网页。</li>
+              <li><code class="inline">physics-models/data/identify.json</code>：识别训练题库，每个模型至少一题。</li>
+              <li><code class="inline">physics-models/src/</code>：插件服务端（agent / 命令 / 工具 / 进度）。</li>
+              <li><code class="inline">web/</code>：无构建步骤的静态网页，双击 <code class="inline">index.html</code> 即可离线使用。</li>
+              <li>模型卡片里标注了「交互演示」的模型，可以在「互动演示」页找到对应动画。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>物理模型教练 · 本地离线可用 · 模型库与 OpenCode 插件共用一份数据</span>
+    <span id="footer-stamp"></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/identify.js"></script>
+  <script src="js/sims.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "opencode-wuli-models",
+  "version": "0.1.0",
+  "description": "高中物理模型学习插件：模型卡片库、模型识别训练、交互式演示与 AI 教练对接（OpenCode v2 插件）",
+  "license": "MIT",
+  "author": "msh8151",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msh8151/opencode-wuli-models.git"
+  },
+  "homepage": "https://github.com/msh8151/opencode-wuli-models#readme",
+  "type": "module",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "physics",
+    "高中物理",
+    "learning"
+  ],
+  "exports": {
+    ".": "./physics-models/src/server.ts"
+  },
+  "files": [
+    "physics-models/src",
+    "physics-models/data",
+    "web"
+  ],
+  "scripts": {
+    "test": "bun test physics-models/test",
+    "typecheck": "tsc --noEmit",
+    "sync": "bun scripts/sync-web.mjs"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.6.6"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "^5.9.0"
+  }
+}
