@@ -7,8 +7,7 @@
 
 当前内容：**29 个模型卡**（力学 15、电磁学 8、热学·光学·原子物理 6）、**44 道模型识别题**、**10 个互动演示**。
 
-> 🌐 在线体验（GitHub Pages）：<https://msh8151.github.io/opencode-wuli-models/>  
-> 也可以直接下载本仓库，双击 `web/index.html` 离线使用。
+> 🌐 想先看看效果：下载本仓库（`Code → Download ZIP`）或克隆后，双击 `web/index.html` 即可离线体验全部模型卡、识别训练和互动演示。
 
 ---
 
@@ -65,7 +64,11 @@ AI 端的学习进度保存在**当前项目**下的 `.opencode/wuli-progress.js
 
 ### 方式 B：只打开网页（零依赖）
 
-直接双击 `web/index.html`（`file://` 即可，不需要联网、不需要本地服务器），或访问在线版 <https://msh8151.github.io/opencode-wuli-models/>。
+下载本仓库（`Code → Download ZIP`）或克隆后，直接双击 `web/index.html`（`file://` 即可，不需要联网、不需要本地服务器）。
+
+```bash
+git clone https://github.com/msh8151/opencode-wuli-models.git
+```
 
 | 页面 | 能做什么 |
 | --- | --- |
@@ -106,7 +109,7 @@ opencode-wuli-models/
 │  └─ data.js / data.json        # 自动生成，勿手改
 ├─ scripts/
 │  └─ sync-web.mjs               # 把 data 同步为 web/data.js，并做数据校验
-├─ .github/workflows/            # CI（bun test + tsc）与 GitHub Pages 部署
+├─ .github/workflows/            # CI（bun test + tsc）与可选的 GitHub Pages 部署
 ├─ LICENSE                       # MIT
 └─ README.md
 ```
@@ -191,6 +194,7 @@ bun run sync        # 校验模型库并同步到 web/data.js / web/data.json
 
 - 网页不依赖任何 CDN、字体或框架，断网可用；`data.js` 以 `<script>` 方式加载（`window.WULI_DATA`），因此 `file://` 直接打开即可。
 - 网页图片/动画全部由 Canvas 2D 实时绘制，会随窗口大小自适应（考虑高分屏缩放）。
+- 在线版（可选）：仓库自带的 Pages 工作流可以把 `web/` 发布到 `https://<用户名>.github.io/opencode-wuli-models/`——在仓库 Settings → Pages 把 Source 设为 **GitHub Actions**，并确保账号已启用 GitHub Actions，之后推送 `web/` 的改动就会自动部署。Actions 被禁用时不影响本地使用。
 - 每次运行 `sync-web.mjs` 会更新 `web/data.js` 里的 `generatedAt` 时间戳，属正常现象。
 - 题目与模型卡内容面向中国高中物理（新高考）整理，仅供学习参考；发现错误欢迎提 Issue 或 PR。
 
