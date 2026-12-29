@@ -460,6 +460,9 @@
     } else if (mode === "progress") {
       modelSel.innerHTML = `<option value="all">全部模型</option>`;
       modelSel.disabled = true;
+    } else if (mode === "solve") {
+      modelSel.innerHTML = `<option value="all">不需要选择（把题目截图一起发来即可）</option>`;
+      modelSel.disabled = true;
     } else {
       modelSel.disabled = false;
       modelSel.innerHTML = DATA.models.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
@@ -477,11 +480,14 @@
     if (mode === "progress") {
       return `请调用 wuli_progress（action: get）查看我的高中物理模型学习进度，告诉我哪些模型已掌握、哪些识别薄弱，并给出下一步学习建议。`;
     }
+    if (mode === "solve") {
+      return `我在这条消息里附了一道物理题的截图，请按「题目截图解题」流程帮我解：先逐字转录题干（看不清的地方先说明），再用 wuli_catalog 定位模型并调用对应的 wuli_card，然后按卡片的标准步骤和核心方程规范解答、检验结果；最后调用 wuli_solution 把解题过程生成为交互式解题网页并在浏览器打开，把网页链接（或文件路径）和简短导读发给我。如果你看不到图片，请先告诉我。`;
+    }
     const name = m ? m.name : val;
     if (mode === "example") {
-      return `请用 wuli_card 读取「${name}」的模型卡片，把里面的典型例题先只给我题目（不要泄露解析和答案）。我作答后你再批改、讲评，并记录进度。`;
+      return `请用 wuli_card 读取「${name}」的模型卡片，把里面的典型例题先只给我题目（不要泄露解析和答案）；如果这道题涉及图示（如图、图甲、装置图、电路图、图像等），先用 wuli_question 生成带图的题目卡（figures 传内联 SVG 或图片路径）并把题目卡链接发给我，不能只写「如图所示」。我作答后，先批改、讲评并记录进度，再调用 wuli_solution 把这道典型例题生成交互式解题网页作为解答（figures 带上同一组题图），把链接（或文件路径）和简短导读发给我。`;
     }
-    return `请用物理模型教练的方式教我「${name}」：先用 wuli_progress 看我的历史进度，再用 quiz 探测我的水平；然后按模型卡片一步步讲解（识别特征 → 为什么 → 标准步骤 → 例题 → 变式与易错点），每步用 quiz 检查，最后记录掌握等级。`;
+    return `请用物理模型教练的方式教我「${name}」：先用 wuli_progress 看我的历史进度，再用 quiz 探测我的水平；然后按模型卡片一步步讲解（识别特征 → 为什么 → 标准步骤 → 例题 → 变式与易错点），每步用 quiz 检查，最后记录掌握等级。讲解中出的典型例题、变式题和随堂计算题，在我作答或表示不会后，请调用 wuli_solution 生成交互式解题网页作为解答；出的题如果涉及图示（如图、图甲、装置图、电路图、图像等），必须先用 wuli_question 生成带图的题目卡再出题，解答网页也要用 figures 带同一组题图，不能只写「如图所示」。`;
   }
   function updatePromptPreview() {
     const el = $("#prompt-preview");

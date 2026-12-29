@@ -152,14 +152,14 @@
               <span class="step-num">2</span>
               <div>
                 <h4>新建会话，输入斜杠命令</h4>
-                <p>例如 <code class="inline">/wuli 斜面模型</code>，或先输入 <code class="inline">/wuli</code> 让它列出模型让你选。做识别训练用 <code class="inline">/wuli-id</code> 或 <code class="inline">/wuli-id 电磁学</code>。</p>
+                <p>例如 <code class="inline">/wuli 斜面模型</code>，或先输入 <code class="inline">/wuli</code> 让它列出模型让你选。做识别训练用 <code class="inline">/wuli-id</code> 或 <code class="inline">/wuli-id 电磁学</code>；题目不会做就把题目截图粘贴/拖进输入框，再发 <code class="inline">/wuli-solve</code>——教练会生成一个交互式解题网页（分步解锁 + 提示 + 自测）并在浏览器打开。在 <code class="inline">/wuli</code> 里出的典型例题、变式题，你作答或表示不会后，解答同样会生成交互式解题网页；题目涉及图示（如图、图甲、装置图、电路图、图像等）时会用 <code class="inline">wuli_question</code> 生成带图题目卡、解答网页内嵌同一组题图，不会只写「如图所示」而不给图。</p>
               </div>
             </div>
             <div class="step-card">
               <span class="step-num">3</span>
               <div>
                 <h4>跟着教练：探测 → 计划 → 讲解 → 检测 → 记录</h4>
-                <p>教练会先用 <code class="inline">quiz</code> 摸清你的水平，再调用 <code class="inline">wuli_card</code> 取权威模型卡逐步讲解，讲完用 quiz 检查，并用 <code class="inline">wuli_progress</code> 自动记录掌握等级（L1 / L2 / L3）。</p>
+                <p>教练会先用 <code class="inline">quiz</code> 摸清你的水平，再调用 <code class="inline">wuli_card</code> 取权威模型卡逐步讲解，讲完用 quiz 检查，并用 <code class="inline">wuli_progress</code> 自动记录掌握等级（L1 / L2 / L3）。出典型例题或变式题时先只给题目，题目有图会先给带图题目卡，你作答后教练会调用 <code class="inline">wuli_solution</code> 生成交互式解题网页来解答（分步解锁 + 提示 + 自测 + 最终答案，题图同样内嵌在网页里）。</p>
               </div>
             </div>
           </div>
@@ -168,12 +168,15 @@
           <table class="cmd-table">
             <thead><tr><th>用法</th><th>作用</th></tr></thead>
             <tbody>
-              <tr><td><code class="inline">/wuli</code> / <code class="inline">/wuli 传送带</code></td><td>进入物理模型教练，学习全部模型或指定模型</td></tr>
-              <tr><td><code class="inline">/wuli-id</code> / <code class="inline">/wuli-id 力学</code></td><td>模型识别训练：一次一题，答完讲评题眼并记录</td></tr>
+              <tr><td><code class="inline">/wuli</code> / <code class="inline">/wuli 传送带</code></td><td>进入物理模型教练，学习全部模型或指定模型；出的典型例题、变式题在你作答后以交互式解题网页解答</td></tr>
+              <tr><td><code class="inline">/wuli-id</code> / <code class="inline">/wuli-id 力学</code></td><td>模型识别训练：一次一题，答完讲评题眼并记录（识别题不生成解题网页）</td></tr>
+              <tr><td><code class="inline">/wuli-solve</code> / <code class="inline">/wuli-solve 只给思路</code></td><td>题目截图解题：在输入框粘贴或拖入题目截图后发送，教练先转录题干、识别模型并读卡片，再调用 <code class="inline">wuli_solution</code> 生成交互式解题网页并在浏览器打开（分步解锁 + 提示 + 自测 + 最终答案）；加「只给思路」则不给完整答案（需要支持图片输入的模型）</td></tr>
               <tr><td><code class="inline">/wuli-progress</code></td><td>查看 AI 教练记录的学习进度与下一步建议</td></tr>
               <tr><td><code class="inline">wuli_catalog</code></td><td>按分类 / 标签 / 关键词检索模型库</td></tr>
               <tr><td><code class="inline">wuli_card</code></td><td>读取一个模型的完整卡片（id、名称、别名都可）</td></tr>
               <tr><td><code class="inline">wuli_identify</code></td><td>取一道模型识别题（含答案与题眼，由教练用 quiz 出题）</td></tr>
+              <tr><td><code class="inline">wuli_question</code></td><td><strong>涉及图示的题出题时必须用它带图</strong>：把要学生作答的题目生成为离线「题目卡」网页（题干 + 题图 + 已知量 + 选项，不含答案与解析）并打开；<code class="inline">figures</code> 可传图片路径、内联 SVG 源码或 data URI，图片内联进网页</td></tr>
+              <tr><td><code class="inline">wuli_solution</code></td><td><strong>每次出题或解题的解答都调用它</strong>：把题目（/wuli-solve 截图题、典型例题、变式题、随堂计算题）的解答生成为离线交互式解题网页（分步解锁、提示、自测、最终答案、检验与易错点），默认用浏览器打开；<strong>题目涉及图示时必须用 <code class="inline">figures</code> 带图</strong>（图片路径 / 内联 SVG / data URI），否则校验不通过</td></tr>
               <tr><td><code class="inline">wuli_progress</code></td><td>查询进度、标记掌握等级、记录识别训练结果</td></tr>
             </tbody>
           </table>
@@ -189,13 +192,14 @@
                 <option value="teach">学一个模型（先探测水平再讲）</option>
                 <option value="identify">做 5 道模型识别训练</option>
                 <option value="progress">查看我的学习进度并给建议</option>
-                <option value="example">用典型例题考考我（先不给答案）</option>
+                <option value="example">用典型例题考考我（先不给答案，解答生成交互式网页）</option>
+                <option value="solve">解一道题（贴题目截图，生成交互式解题网页）</option>
               </select>
               <label class="small muted" for="prompt-model">选择模型 / 范围</label>
               <select id="prompt-model" class="select"></select>
               <div class="prompt-preview" id="prompt-preview"></div>
               <button class="btn primary" id="prompt-copy" type="button">📋 复制提示词</button>
-              <p class="tiny muted">复制后粘贴到 OpenCode 对话里即可（不输入斜杠命令也能唤起教练）。</p>
+              <p class="tiny muted">复制后粘贴到 OpenCode 对话里即可（不输入斜杠命令也能唤起教练）。选「解一道题」时记得把题目截图一起粘贴进输入框；也可以直接粘贴截图后输入 <code class="inline">/wuli-solve</code>。每次出题或解题，教练的解答都会以离线交互式解题网页给出并自动在浏览器打开（识别题和概念小测除外；说「只给思路」时先只给提示）。题目涉及图示（如图、图甲、装置图、电路图、图像等）时必须带图：出题先用 <code class="inline">wuli_question</code> 给带图题目卡，解答网页用 <code class="inline">figures</code> 内嵌同一组题图，不会只写「如图所示」。</p>
             </div>
           </div>
           <div class="panel panel-pad">
